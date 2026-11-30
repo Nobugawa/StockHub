@@ -7,6 +7,7 @@ export const supabaseConfigured = Boolean(url && key)
 
 export const supabase = supabaseConfigured
   ? createClient(url, key, {
+      db: { schema: 'stockhub' },
       auth: {
         persistSession: true,
         autoRefreshToken: true,
